@@ -1,0 +1,531 @@
+% Total vertex product irregularity strength of regular graphs. Dylan Ireland, December 2026.
+% One file, the references are at the end. Compile with pdflatex, two runs.
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Total vertex product irregularity strength of regular graphs}, pdfauthor={Dylan Ireland}}
+
+\setlength{\textwidth}{6.5in}
+\setlength{\textheight}{9.3in}
+\calclayout
+\raggedbottom
+\emergencystretch=1em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\numberwithin{equation}{section}
+
+\newcommand{\pd}{\operatorname{pd}}
+\newcommand{\tvps}{\operatorname{tvps}}
+\newcommand{\ps}{\operatorname{ps}}
+\newcommand{\Prob}{\operatorname{P}}
+\newcommand{\file}[1]{\texttt{#1}}
+
+\title[Product irregularity strength of regular graphs]{Total vertex product irregularity strength of regular graphs}
+\author{Dylan Ireland}
+\date{December 2026}
+\subjclass[2020]{05C78, 05C15, 05D40, 11N25}
+\keywords{product-irregular labeling, irregularity strength, vertex-distinguishing labeling, Lov\'asz local lemma, multiplication table problem}
+
+\begin{document}
+
+\begin{abstract}
+Label the vertices and edges of a graph with numbers from $\{1,\dots,s\}$ such that the products of the label of a
+vertex and the labels of its edges are different for all vertices. The least possible $s$ is the total vertex product
+irregularity strength $\operatorname{tvps}(G)$. Anholcer, Emadi and Mojdeh conjectured that
+$\operatorname{tvps}(G)\le c\,n^{1/(d+1)}\ln n$ with a constant $c$ for all $d$-regular graphs $G$ of order $n$, and asked
+for two lower bounds of nearly this size. We show that the conjecture is true for every fixed $d$, even with
+$(\ln n)^{d/(d+1)}(\ln\ln n)^{1/2}$ in place of $\ln n$. So the lower bound with the factor $\ln n/\ln\ln n$ is false for
+every $d$. The one with $\ln\ln n$ holds for every fixed $d$, by theorems of Ford and Koukoulopoulos on multiplication
+tables, and for cycles these theorems give the order of magnitude. If $c$ must not depend on $d$, the conjecture is false: a
+constant exists for $d$ up to the order of $\ln n/\ln\ln n$ and for $d\ge(\ln n)^{1+\varepsilon}$, but not in between. The
+upper bounds come from random labels, the local lemma and Eulerian circuits.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The labeling}
+
+Let $G$ be a finite simple graph. A \emph{labeling} gives every vertex and every edge a number
+$w(\cdot)\in\{1,2,\dots,s\}$. The \emph{product degree} of a vertex $v$ is the product of its own label and the labels of all
+edges at $v$,
+\[
+  \pd(v)=w(v)\prod_{e\ni v}w(e).
+\]
+The labeling is \emph{product-irregular} if the product degrees of all vertices are different. The least $s$ for which there
+is such a labeling is the \emph{total vertex product irregularity strength} $\tvps(G)$. It was introduced by Anholcer, Emadi
+and Mojdeh \cite{AEM}. The older parameter $\ps(G)$ of Anholcer \cite{Anholcer} is defined in the same way with labels on the
+edges only.
+
+For example, this is a product-irregular labeling of the complete graph $K_4$ with the labels $1$ (thin) and $2$ (thick):
+\begin{center}
+\begin{tikzpicture}[scale=0.9,every node/.style={font=\small}]
+\coordinate (a) at (0,0);
+\coordinate (b) at (4,0);
+\coordinate (c) at (4,1.8);
+\coordinate (d) at (0,1.8);
+\draw[thin] (a)--(b) (a)--(c);
+\draw[very thick] (a)--(d) (b)--(c) (b)--(d) (c)--(d);
+\foreach \p in {a,b} {\fill[white] (\p) circle (8pt); \draw[thin] (\p) circle (8pt); \node at (\p) {$1$};}
+\foreach \p in {c,d} {\fill[white] (\p) circle (8pt); \draw[very thick] (\p) circle (8pt); \node at (\p) {$2$};}
+\node[left] at (-0.4,0) {$\pd(v_1)=2$};
+\node[right] at (4.4,0) {$\pd(v_2)=4$};
+\node[right] at (4.4,1.8) {$\pd(v_3)=8$};
+\node[left] at (-0.4,1.8) {$\pd(v_4)=16$};
+\end{tikzpicture}
+\end{center}
+This works for every complete graph. Let $v_1,\dots,v_n$ be the vertices of $K_n$, $n\ge2$. Give the edge $v_iv_j$ the label $2$ if $i+j>n$, give the vertex $v_i$ the
+label $2$ if $2i>n$, and use the label $1$ otherwise. Then exactly $i$ of the labels at $v_i$ are $2$, one for every
+$j\in\{1,\dots,n\}$ with $j>n-i$, so $\pd(v_i)=2^i$. Hence
+\begin{equation}\label{eq:Kn}
+  \tvps(K_n)=2\qquad(n\ge2).
+\end{equation}
+This value is known. It is quoted in \cite[page 1264]{AEM} from the work of Skowronek-Kazi\'ow. Regular graphs of small degree $d$ need
+large labels, because there have to be $n$ different products of $d+1$ labels.
+
+\subsection{The conjecture and the two problems}
+
+Let $G$ be a $d$-regular graph with $n$ vertices. Anholcer, Emadi and Mojdeh proved that
+\begin{equation}\label{eq:known}
+  \tvps(G)\ge\frac{d+1}{e}\,n^{1/(d+1)}-d\qquad\text{and}\qquad\tvps(G)\le n
+\end{equation}
+\cite[Propositions 2.2 and 2.3]{AEM}; the second bound holds for all graphs with $n$ vertices. For cycles they found an upper
+bound of the order $n^{1/3}\ln n$ \cite[Theorem 3.6]{AEM}, and there are similar bounds for toroidal grids
+\cite[Theorem 4.2]{AEM}. They end their paper with two problems and a conjecture \cite[Section 6]{AEM}.
+
+\begin{conjecture}[{\cite[Conjecture 6.3]{AEM}}]\label{conj}
+There is a constant $c$ such that $\tvps(G)\le c\,n^{1/(d+1)}\ln n$ for every $d$-regular graph $G$ of order $n$.
+\end{conjecture}
+
+\begin{question}[{\cite[Problems 6.1 and 6.2]{AEM}}]\label{prob}
+Is there a constant $c>0$ such that, for every $d$-regular graph $G$ of order $n$,
+\[
+  \text{(a)}\quad\tvps(G)\ge c\,n^{1/(d+1)}\ln\ln n,\qquad\qquad\text{(b)}\quad\tvps(G)\ge c\,n^{1/(d+1)}\,\frac{\ln n}{\ln\ln n}\,?
+\]
+\end{question}
+
+In the journal and in the last version on arXiv, Problems 6.1 and 6.2 are printed with the factor $n$ and not with
+$n^{1/(d+1)}$. Read in this way, the answer to both is no for a trivial reason, the second inequality in \eqref{eq:known}. The
+sentences before the problems compare lower bounds $c_1n^{1/(d+1)}$ with upper bounds $c_2n^{1/(d+1)}\ln n$ and ask for better
+lower bounds. So it seems clear that the exponent was lost in print, and we treat the problems in the form of
+Question~\ref{prob}.
+
+The word \emph{constant} can be read in two ways. The number $c$ may depend on $d$, so that $d$ is fixed and $n$ is large, or it
+has to be the same for all $d$. The answers differ, and we give both.
+
+\subsection{Results}
+
+\begin{theorem}\label{thm:uniform}
+Let $d\ge1$ and let $G$ be a $d$-regular graph of order $n$. Then
+\[
+  \tvps(G)\le15\,n^{1/(d+1)}\bigl(\ln n+(d+1)\ln(10(d+1))\bigr).
+\]
+\end{theorem}
+
+So Conjecture~\ref{conj} is true for every fixed $d$. If $n\ge16$ and $d+1\le A\ln n/\ln\ln n$ with $A\ge1$, then $\ln\ln n>1$ and
+$(d+1)\ln(10(d+1))\le A\,(\ln n/\ln\ln n)\,(\ln(10A)+\ln\ln n)\le A\,(1+\ln(10A))\ln n$. So for these $d$ the bound of the conjecture holds with a
+constant that depends only on $A$. For $A=1$ the constant $65$ is enough. For fixed $d$ the logarithm can be improved.
+
+\begin{theorem}\label{thm:fixed}
+For every $d\ge1$ there is a number $C_d$ such that every $d$-regular graph $G$ of order $n\ge16$ satisfies
+\[
+  \tvps(G)\le C_d\,n^{1/(d+1)}(\ln n)^{d/(d+1)}(\ln\ln n)^{1/2}.
+\]
+\end{theorem}
+
+The right side is of smaller order than $n^{1/(d+1)}\ln n/\ln\ln n$. So the answer to Question~\ref{prob}(b) is no, for every
+fixed $d$ and for all $d$-regular graphs of large order at once. The next theorem shows that the constant in
+Conjecture~\ref{conj} has to depend on $d$, and for which $d$ this happens.
+
+\begin{theorem}\label{thm:growing}
+\textup{(a)} For every $c\ge1$ there is a number $n_0(c)$ with the following property. If $n\ge n_0(c)$ and
+\begin{equation}\label{eq:range}
+  8c\,\frac{\ln n}{\ln\ln n}\le d+1\le(\ln n)^{1+1/(20c)},
+\end{equation}
+then every $d$-regular graph $G$ of order $n$ satisfies $\tvps(G)>c\,n^{1/(d+1)}\ln n$.
+
+\textup{(b)} For every $\varepsilon\in(0,1]$ there is a number $n_1(\varepsilon)$ such that every $d$-regular graph $G$ of order
+$n\ge n_1(\varepsilon)$ with $d\ge(\ln n)^{1+\varepsilon}$ satisfies $\tvps(G)\le\frac{14}\varepsilon\ln n$.
+\end{theorem}
+
+For even $n$ there are $d$-regular graphs of order $n$ for all $d<n$, so by part (a) no constant works in Conjecture~\ref{conj} for all
+$d$. Now let $d=d(n)$ be a function of $n$. By Theorem~\ref{thm:uniform} and part (b), the bound of the conjecture holds with some
+constant if $d+1=O(\ln n/\ln\ln n)$, and also if $d\ge(\ln n)^{1+\varepsilon}$ with a fixed $\varepsilon>0$. By part (a) it fails for every
+constant and all large $n$ if $d+1$ grows faster than $\ln n/\ln\ln n$ and $d\le(\ln n)^{1+o(1)}$. Our proof of part (a) needs very large $n$ and
+says nothing about small graphs.
+
+For lower bounds let $A_k(s)$ be the number of different products $m_1m_2\cdots m_k$ of $k$ integers $m_i\in\{1,\dots,s\}$. For
+$k=2$ this is the number of different entries in a multiplication table, a question of Erd\H{o}s. Let
+$Q(u)=\int_1^u\ln t\,dt=u\ln u-u+1$ and
+\begin{equation}\label{eq:beta}
+  \beta_d=\frac1{d+1}\,Q\Bigl(\frac d{\ln(d+1)}\Bigr).
+\end{equation}
+Since $d>\ln(d+1)$, all $\beta_d$ are positive. The first values, rounded down, are $\beta_1=0.0430$, $\beta_2=0.0900$ and
+$\beta_3=0.1266$.
+
+\begin{theorem}\label{thm:lower}
+For every $d\ge1$ there is a number $c_d>0$ such that every $d$-regular graph $G$ of order $n\ge16$ satisfies
+\[
+  \tvps(G)\ge c_d\,n^{1/(d+1)}(\ln n)^{\beta_d}(\ln\ln n)^{3/(2(d+1))}.
+\]
+This is the right order if $d=1$, where $G$ consists of disjoint edges, and if $G$ is a cycle ($d=2$): in these cases
+$\tvps(G)\le C\,n^{1/(d+1)}(\ln n)^{\beta_d}(\ln\ln n)^{3/(2(d+1))}$ with a number $C$ that does not depend on $n$.
+\end{theorem}
+
+So the answer to Question~\ref{prob}(a) is yes if $c$ may depend on $d$. If $c$ must not depend on $d$, the answer is no for both
+parts, because of \eqref{eq:Kn}: the complete graph $K_n$ is $(n-1)$-regular, and $n^{1/n}\ln\ln n$ tends to infinity.
+Table~\ref{tab:answers} collects the answers.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lll}
+\toprule
+bound & $c$ may depend on $d$ & the same $c$ for all $d$\\
+\midrule
+$\tvps(G)\le c\,n^{1/(d+1)}\ln n$ & yes, Theorem~\ref{thm:uniform} & no, Theorem~\ref{thm:growing}\\
+$\tvps(G)\ge c\,n^{1/(d+1)}\ln\ln n$ & yes, Theorem~\ref{thm:lower} & no, by \eqref{eq:Kn}\\
+$\tvps(G)\ge c\,n^{1/(d+1)}\ln n/\ln\ln n$ & no for every $d$, Theorem~\ref{thm:fixed} & no\\
+\bottomrule
+\end{tabular}
+\caption{Conjecture~\ref{conj} and the two parts of Question~\ref{prob}.}
+\label{tab:answers}
+\end{table}
+
+The lower bound in Theorem~\ref{thm:lower} is a direct consequence of deep theorems of Ford \cite{Ford} and Koukoulopoulos
+\cite{Kouk}. That product irregularity strength is related to multiplication tables in several dimensions was observed
+by Darda and Hujdurovi\'c \cite{DH} for the parameter $\ps$.
+
+\section{Random labels}\label{sec:random}
+
+In this section $d\ge1$, $k=d+1$, and $G$ is a $d$-regular graph of order $n$. For a vertex $u$ let $I_u$ be the set that consists of
+$u$ and the $d$ edges at $u$. So $|I_u|=k$, and $\pd(u)$ is the product of the labels on $I_u$. Let $N[u]$ be the set of $u$ and
+its neighbors; it also has $k$ elements.
+
+\begin{lemma}[Local lemma, Erd\H{o}s and Lov\'asz \cite{EL}]\label{lem:local}
+Let $A_1,\dots,A_M$ be events, and for every $i$ let $D_i$ be a set of indices different from $i$ such that $A_i$ is mutually
+independent of the family of all $A_j$ with $j\notin D_i\cup\{i\}$. If $\Prob(A_i)<\frac12$ and
+$\sum_{j\in D_i}\Prob(A_j)\le\frac14$ for all $i$, then with positive probability none of the events happens.
+\end{lemma}
+
+\begin{proof}
+By the general form of the lemma \cite[Lemma 5.1.1]{AS} it is enough to find $x_i\in[0,1)$ with
+$\Prob(A_i)\le x_i\prod_{j\in D_i}(1-x_j)$. Take $x_i=2\Prob(A_i)$. Then
+$\prod_{j\in D_i}(1-x_j)\ge1-\sum_{j\in D_i}x_j\ge\frac12$.
+\end{proof}
+
+Let $j\ge1$ be an integer and let $T$ be a finite nonempty set of positive integers each of which is a product of exactly $j$ primes,
+counted with multiplicity. For an integer $r\ge1$ let $R(r,j)=(rj)!/(j!)^r$.
+
+\begin{lemma}\label{lem:random}
+Label all vertices and edges of $G$ independently with uniformly distributed elements of $T$. For two different vertices $u,v$ let
+$A_{uv}$ be the event $\pd(u)=\pd(v)$.
+
+\textup{(a)} If $u$ and $v$ are not adjacent, then $\Prob(A_{uv})\le R(k,j)/|T|^k$. If they are adjacent, then
+$\Prob(A_{uv})\le R(d,j)/|T|^d$.
+
+\textup{(b)} If
+\begin{equation}\label{eq:cond}
+  2kd\,\frac{R(d,j)}{|T|^d}+2kn\,\frac{R(k,j)}{|T|^k}\le\frac14,
+\end{equation}
+then $G$ has a product-irregular labeling with labels in $T$.
+\end{lemma}
+
+\begin{proof}
+(a) Let $r\ge1$ and let $m$ be a positive integer. We count the ordered $r$-tuples $(t_1,\dots,t_r)$ of elements of $T$ with
+$t_1t_2\cdots t_r=m$. If there is one, then $m$ is a product of exactly $rj$ primes. Write them as a list $q_1,\dots,q_{rj}$. Every
+such $r$-tuple comes from a way to distribute the $rj$ places of the list to the $r$ factors with $j$ places for each
+factor. There are $R(r,j)$ ways to do this, so there are at most $R(r,j)$ such $r$-tuples.
+
+Let $u,v$ be not adjacent. Then $I_u\cap I_v=\emptyset$. Whatever the labels on $I_v$ are, $\pd(u)$ is equal to their product for at most
+$R(k,j)$ of the $|T|^k$ possible choices of the labels on $I_u$. Let $u,v$ be adjacent. Then $I_u$ and $I_v$ have exactly one
+common element, the edge $uv$. Its label cancels: $\pd(u)=\pd(v)$ holds if and only if the products over the disjoint sets
+$I_u\setminus\{uv\}$ and $I_v\setminus\{uv\}$ are equal. Both sets have $d$ elements, and the same argument gives the bound
+$R(d,j)/|T|^d$.
+
+(b) By (a) and \eqref{eq:cond} every $A_{uv}$ has probability at most $\frac1{16}$, because $2kd\ge4$ and $2kn\ge4$. The event $A_{uv}$ is
+determined by the labels on $I_u\cup I_v$. So it is mutually independent of the family of all $A_{xy}$ for which $I_x\cup I_y$ and
+$I_u\cup I_v$ are disjoint. Suppose that they are not disjoint. If they have a common vertex, this vertex is one of $x,y$ and one of
+$u,v$. If they have a common edge, then one of $x,y$ is an end of an edge at $u$ or $v$. In both cases $x$ or $y$ is in
+$N[u]\cup N[v]$, a set with at most $2k$ elements. So there are at most $2kd$ such events with $x,y$ adjacent and at most $2kn$ with
+$x,y$ not adjacent. By (a) and \eqref{eq:cond} the sum of their probabilities is at most $\frac14$. Lemma~\ref{lem:local} shows that
+with positive probability none of the events $A_{uv}$ happens.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:uniform}]
+We use Lemma~\ref{lem:random} with $j=1$. Then $R(r,1)=r!$. Let $m=\lceil9kn^{1/k}\rceil$ and let $T$ be the set of the first $m$
+primes. We check \eqref{eq:cond}. First,
+\[
+  2kn\,\frac{k!}{m^k}\le\frac{2k}{9^k}\cdot\frac{k!}{k^k}\le\frac4{81}\cdot\frac12=\frac2{81},
+\]
+because $k\ge2$ and both factors decrease with $k$. For $d=1$ the first term in \eqref{eq:cond} is $4/m\le\frac4{18}$, and
+$\frac4{18}+\frac2{81}=\frac{20}{81}<\frac14$. For $d\ge2$ we use $d!\le d^{d-1}\le k^{d-1}$ and get
+\[
+  2kd\,\frac{d!}{m^d}\le\frac{2kd\,k^{d-1}}{9^dk^d}=\frac{2d}{9^d}\le\frac4{81},
+\]
+and $\frac4{81}+\frac2{81}<\frac14$. So there is a product-irregular labeling with labels at most $p_m$, the $m$-th prime.
+
+Rosser and Schoenfeld \cite[(3.13)]{RS} proved $p_m<m(\ln m+\ln\ln m)$ for $m\ge6$. Here $m\ge18$. As $\ln y\le y/e$ for $y>0$, we have
+$\ln\ln m\le\frac12\ln m$ and
+\begin{equation}\label{eq:prime}
+  p_m<\tfrac32\,m\ln m\qquad(m\ge6).
+\end{equation}
+Moreover $kn^{1/k}\ge2$, so $m\le9kn^{1/k}+1\le10kn^{1/k}$. Hence
+\[
+  p_m<15\,kn^{1/k}\ln\bigl(10kn^{1/k}\bigr)=15\,n^{1/k}\bigl(\ln n+k\ln(10k)\bigr).\qedhere
+\]
+\end{proof}
+
+For Theorem~\ref{thm:fixed} we let the number of prime factors grow slowly with $n$. For $x\ge3$ and an integer $j\ge1$ let $N_j(x)$ be the
+number of positive integers up to $x$ that are products of exactly $j$ primes, counted with multiplicity.
+
+\begin{lemma}[Sathe, Selberg \cite{Selberg}]\label{lem:selberg}
+There are numbers $c_0>0$ and $x_0$ such that for all $x\ge x_0$ and all integers $j$ with $1\le j\le\ln\ln x$
+\[
+  N_j(x)\ge c_0\,\frac x{\ln x}\,\frac{(\ln\ln x)^{j-1}}{(j-1)!}.
+\]
+\end{lemma}
+
+This is a weak form of the asymptotic formula for $N_j(x)$, which holds uniformly for $1\le j\le(2-\delta)\ln\ln x$ for every fixed
+$\delta>0$; see \cite[Chapter II.6]{Tenenbaum}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:fixed}]
+The number $d$ and $k=d+1$ are fixed. Let $s$ be a large integer, $L=\ln\ln s$ and $j=\lfloor L/k\rfloor$. Let $T$ be the set of the
+integers up to $s$ that are products of exactly $j$ primes, so $|T|=N_j(s)$. In what follows $s$ is large enough for $L\ge2k$ and for
+Lemma~\ref{lem:selberg}.
+
+\emph{The size of $T$.} We have $j\ge L/k-1\ge L/(2k)$, so $L^{j-1}/(j-1)!=(j/L)\,L^j/j!\ge L^j/(2k\,j!)$. By $j!\le e\sqrt j\,(j/e)^j$
+and $j\le L$ we get $L^j/j!\ge(eL/j)^j/(e\sqrt L)$. The derivative of $y\ln(eL/y)$ is $\ln(L/y)$, which is positive for $y<L$ and at most
+$\ln(2k)$ for $y\ge L/(2k)$. Since $L/k-1\le j\le L/k$, this gives $(eL/j)^j\ge(ek)^{L/k}/(2k)$. As
+$(ek)^{L/k}=(\ln s)^{(1+\ln k)/k}$, Lemma~\ref{lem:selberg} yields
+\begin{equation}\label{eq:sizeT}
+  |T|\ge c_1\,s\,(\ln s)^{(1+\ln k)/k-1}L^{-1/2}\qquad\text{with}\quad c_1=\frac{c_0}{4ek^2}.
+\end{equation}
+
+\emph{The condition \eqref{eq:cond}.} The number $R(k,j)$ is one of the coefficients in the expansion of the $kj$-th power of a sum of $k$
+variables, so $R(k,j)\le k^{kj}\le k^L=(\ln s)^{\ln k}$, and in the same way $R(d,j)\le d^{dj}\le(\ln s)^{\ln k}$. So it is enough to have
+\begin{equation}\label{eq:two}
+  |T|^d\ge16kd\,(\ln s)^{\ln k}\qquad\text{and}\qquad|T|^k\ge16kn\,(\ln s)^{\ln k}.
+\end{equation}
+By \eqref{eq:sizeT}, $|T|\ge\sqrt s$ for large $s$, so the first inequality holds for large $s$. Also by \eqref{eq:sizeT}, the second one follows
+from
+\begin{equation}\label{eq:second}
+  c_1^k\,s^k\,(\ln s)^{1-k}L^{-k/2}\ge16kn.
+\end{equation}
+
+\emph{The choice of $s$.} Let $s=\lceil C\,n^{1/k}(\ln n)^{(k-1)/k}(\ln\ln n)^{1/2}\rceil$ with a number $C\ge1$ that depends only on $k$. If $n$ is
+large, then $s\le n^2$, so $\ln s\le2\ln n$ and $L\le\ln\ln n+\ln2\le2\ln\ln n$. The left side of \eqref{eq:second} is at least
+\[
+  c_1^k\,C^k\,n\,(\ln n)^{k-1}(\ln\ln n)^{k/2}\cdot(2\ln n)^{1-k}\,(2\ln\ln n)^{-k/2}=2\Bigl(\frac{c_1C}{2\sqrt2}\Bigr)^k\,n,
+\]
+and this is at least $16kn$ if $C=\max\{1,\,(2\sqrt2/c_1)(8k)^{1/k}\}$. So for all $n\ge n_0$ with some $n_0$ that depends only on $k$, both
+inequalities in \eqref{eq:two} hold, and Lemma~\ref{lem:random} gives a labeling with labels at most $s$. For $16\le n<n_0$ we use
+$\tvps(G)\le n$ and enlarge the constant.
+\end{proof}
+
+\section{Growing degree}\label{sec:growing}
+
+\begin{proof}[Proof of Theorem~\ref{thm:growing}\textup{(a)}]
+Let $N=\ln n$, $k=d+1$, $x=n^{1/k}=e^{N/k}$ and $S=c\,xN$. Suppose that $G$ is a $d$-regular graph of order $n$ with $\tvps(G)\le S$. Then there
+are $n$ different products of $k$ positive integers that are at most $S$. We show that this is impossible if $N$ is large. How large $N$ has
+to be depends only on $c$.
+
+\emph{Counting products.} An integer that is at most $S$ has at most one prime factor larger than $\sqrt S$, also if prime factors are counted
+with multiplicity. So a product $m$ of $k$ positive integers that are at most $S$ can be written as $m=ab$, where $b$ is a product of at most
+$k$ primes from the interval $(\sqrt S,S]$, and all prime factors of $a$ are at most $\sqrt S$. Let $r=\pi(S)$ be the number of primes up to $S$. The number
+$b$ is given by a multiset of at most $k$ of these primes, so there are at most $\binom{r+k}k$ possible $b$. At most $\sqrt S$ different primes
+divide $a$, and the exponent of each of them is at most $\log_2m\le k\log_2S$. So there are at most $(1+k\log_2S)^{\sqrt S}$ possible $a$. Together,
+\begin{equation}\label{eq:count}
+  N\le\ln\binom{r+k}k+\sqrt S\,\ln(1+k\log_2S).
+\end{equation}
+
+\emph{The size of $S$ and $r$.} By \eqref{eq:range}, $N/k\le\ln N/(8c)$, so $1\le x\le N^{1/8}$ and $N\le S\le c\,N^{9/8}$. Also $k\le N^2$. So the
+last term in \eqref{eq:count} is at most $\sqrt c\,N^{9/16}\ln(1+N^2\log_2(cN^{9/8}))$, and this is at most $N^{5/8}$ for large $N$. By Rosser and
+Schoenfeld \cite[(3.6)]{RS}, $\pi(y)<1.26\,y/\ln y$ for $y>1$, so
+\begin{equation}\label{eq:r}
+  r<1.26\,\frac{c\,xN}{\ln N}.
+\end{equation}
+
+\emph{The case $k\le N/2$.} Here $x\ge e^2$, so $1<0.136\,x$. By \eqref{eq:r} and \eqref{eq:range}, $r/k<1.26\,x/8<0.158\,x$. We use
+$\binom{r+k}k\le(e(r+k)/k)^k$ and $k\ln x=N$ and get
+\[
+  \ln\binom{r+k}k\le k\Bigl(1+\ln\Bigl(1+\frac rk\Bigr)\Bigr)<k\bigl(1+\ln(0.294\,x)\bigr)<k(\ln x-0.22)=N-0.22\,k .
+\]
+With \eqref{eq:count} this gives $0.22\,k<N^{5/8}$, which is false for large $N$, because $k\ge8N/\ln N$.
+
+\emph{The case $k>N/2$.} Here $x<e^2<7.4$, and \eqref{eq:r} gives $r<r_0$ with $r_0=10\,cN/\ln N$. We use
+$\binom{r+k}k=\binom{r+k}r\le(e(r+k)/r)^r$. The function $y(1+\ln(1+k/y))$ increases for $y>0$. By \eqref{eq:range},
+$1+k/r_0\le1+\frac1{10}N^{1/(20c)}\ln N\le N^{1/(20c)}\ln N$ for large $N$. Hence
+\[
+  \ln\binom{r+k}k\le r_0\Bigl(1+\ln\Bigl(1+\frac k{r_0}\Bigr)\Bigr)\le\frac{10\,cN}{\ln N}\Bigl(1+\ln\ln N+\frac{\ln N}{20c}\Bigr)
+  =\frac N2+\frac{10\,cN(1+\ln\ln N)}{\ln N}.
+\]
+So the right side of \eqref{eq:count} is smaller than $N$ for large $N$, a contradiction.
+\end{proof}
+
+\begin{lemma}\label{lem:multi}
+Let $r\ge m\ge1$ be integers and choose $r$ elements of a set with $m$ elements independently and uniformly at random. For all
+$a_1,\dots,a_m$ the probability that the $i$-th element of the set is chosen exactly $a_i$ times for all $i$ is at most
+$e\sqrt r\,(m/r)^{m/2}$.
+\end{lemma}
+
+\begin{proof}
+The probability is $r!/(a_1!\cdots a_m!\,m^r)$ if $a_1+\dots+a_m=r$, and $0$ otherwise. If $a_i\ge a_j+2$, it becomes larger if we replace $a_i$ by $a_i-1$ and
+$a_j$ by $a_j+1$, because it is multiplied by $a_i/(a_j+1)>1$. So it is largest if the $a_i$ differ by at most $1$. Then
+$a_i\ge\lfloor r/m\rfloor\ge r/(2m)$ and $a_i\ge1$ for all $i$. We use $a!\ge\sqrt{2\pi a}\,(a/e)^a$ for $a\ge1$ and
+$\prod a_i^{a_i}\ge(r/m)^r$, which holds because $a\ln a$ is convex. They give $\prod a_i!\ge(\pi r/m)^{m/2}(r/(em))^r$. With
+$r!\le e\sqrt r\,(r/e)^r$ the probability is at most $e\sqrt r\,(m/(\pi r))^{m/2}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:growing}\textup{(b)}]
+Let $N=\ln n$ and $m=\lceil8N/(\varepsilon\ln N)\rceil$, and let $n$ be so large that $m\le N$. Label all vertices and edges independently with
+uniformly distributed elements of the set of the first $m$ primes. Let $u,v$ be different vertices. If they are not adjacent, let $I=I_u$ and
+$r=d+1$. If they are adjacent, let $I=I_u\setminus\{uv\}$ and $r=d$. As in the proof of Lemma~\ref{lem:random}(a), if the labels outside $I$ are
+given, then $\pd(u)=\pd(v)$ holds for only one value of the product of the $r$ labels on $I$. This value says how often each prime occurs on $I$.
+We have $n\ge r\ge N^{1+\varepsilon}\ge m$ and $m/r\le N^{-\varepsilon}$. By Lemma~\ref{lem:multi} the probability of $\pd(u)=\pd(v)$ is at most
+\[
+  e\sqrt r\,\Bigl(\frac mr\Bigr)^{m/2}\le e\sqrt n\,N^{-\varepsilon m/2}\le e\sqrt n\,e^{-4N}=e\,n^{-7/2}.
+\]
+There are fewer than $n^2/2$ pairs of vertices, and $\frac e2\,n^{-3/2}<1$. So one of the labelings is product-irregular. Its labels are at most
+$p_m$. As $N/\ln N\ge e$, we have $m\ge6$ and $m\le9N/(\varepsilon\ln N)$. By \eqref{eq:prime} and $\ln m\le\ln N$ we get
+$p_m<\frac32\cdot9N/\varepsilon<\frac{14}\varepsilon\ln n$.
+\end{proof}
+
+\section{Lower bounds, disjoint edges and cycles}\label{sec:lower}
+
+We write $f(s)\asymp g(s)$ if $f(s)/g(s)$ lies between two positive constants.
+
+\begin{theorem}[Ford {\cite[Corollary 3]{Ford}}, Koukoulopoulos {\cite[Corollary 1]{Kouk}}]\label{thm:tables}
+Let $k\ge2$ be fixed. For $s\ge3$ we have
+\[
+  A_k(s)\asymp\frac{s^k}{(\ln s)^{Q((k-1)/\ln k)}(\ln\ln s)^{3/2}},
+\]
+where the constants may depend on $k$.
+\end{theorem}
+
+Ford proved the case $k=2$ in this form: the number of positive integers up to $x$ that can be written as $m_1m_2$ with
+$m_1,m_2\le\sqrt x$ is $\asymp x(\ln x)^{-\delta}(\ln\ln x)^{-3/2}$ with $\delta=1-(1+\ln\ln2)/\ln2=Q(1/\ln2)\approx0.086$. Koukoulopoulos proved the
+case $k\ge3$ in this form: $A_{k'+1}(s)\asymp s^{k'+1}(\ln s)^{-Q(1/\ln\rho)}(\ln\ln s)^{-3/2}$ for $k'\ge2$ and $s\ge3$, where
+$\rho=(k'+1)^{1/k'}$. For $k'=k-1$ this is the formula above.
+
+\begin{lemma}\label{lem:matching}
+If $n$ is even and $A_2(s)\ge n+s$, then the graph that consists of $n/2$ disjoint edges has $\tvps\le s$.
+\end{lemma}
+
+\begin{proof}
+For each of the $A_2(s)$ different products choose one way to write it as $xy$ with $x,y\in\{1,\dots,s\}$ and put it into the class of $x$.
+Divide each of the at most $s$ classes into pairs, with at most one product left over. This gives at least $(A_2(s)-s)/2\ge n/2$ disjoint
+pairs. Take a pair $xy$, $xy'$ for each edge, give the edge the label $x$ and its ends the labels $y$ and $y'$. All product degrees are different.
+\end{proof}
+
+\begin{lemma}\label{lem:cycle}
+If $n\ge3$ and $s\le n\le A_3(s)-\frac12s^2-s$, then $\tvps(C_n)\le s$.
+\end{lemma}
+
+\begin{proof}
+In this proof graphs may have loops and parallel edges, and a loop counts twice for the degree. We shall find a graph $H$ on the vertices $1,\dots,s$ with $n$ edges
+and an Eulerian circuit, and a number $y(e)\in\{1,\dots,s\}$ for every edge $e$ of $H$, such that the $n$ products $x\,y(e)\,z$, where
+$x$ and $z$ are the ends of $e$, are different. Let $x_0,e_1,x_1,e_2,\dots,e_n,x_n=x_0$ be the circuit. Give the $i$-th vertex of $C_n$ the label $y(e_i)$ and
+the edge between the $i$-th vertex and the next one the label $x_i$. Then the $i$-th vertex has the product degree $x_{i-1}y(e_i)x_i$,
+and the labeling is product-irregular.
+
+Let $P$ be the set of all products $xyz>s$ with $x,y,z\in\{1,\dots,s\}$ and $x\ne z$. The other products of three numbers from
+$\{1,\dots,s\}$ are among the numbers $1,\dots,s$ and the cubes $1,2^3,\dots,s^3$, so $|P|\ge A_3(s)-2s$. For every $p\in P$ fix such $x,y,z$ with $p=xyz$, and
+let $e_p$ be an edge with the ends $x,z$ and the number $y(e_p)=y$. For $W\subseteq P$ let $H_W$ be the graph on $1,\dots,s$ with the edges
+$e_p$, $p\in W$. We call $W$ \emph{good} if every component of $H_W$ that has an edge and does not contain the vertex $1$ has a vertex of odd
+degree.
+
+The empty set is good. Let $W$ be a good set such that $W\cup\{p\}$ is not good for any $p\in P\setminus W$. Let $p\in P\setminus W$ and let $a,b$ be the
+ends of $e_p$. Since $W$ is good, it is the component of $H_{W\cup\{p\}}$ with the edge $e_p$ that does not contain $1$ and has no vertex of odd degree. So $a$ and $b$
+are its only vertices with an odd degree in $H_W$. The number of such vertices in a component of $H_W$ is even, so $a$ and $b$ are in the same component of $H_W$. This
+component determines the pair $\{a,b\}$. At most $s/2$ components of $H_W$ have an edge, because no $e_p$ is a loop, and for each pair $\{a,b\}$ there are at most $s$
+products $ayb$. So $|P\setminus W|\le s^2/2$. We see that good sets of every size up to $|P|-s^2/2$ can be found by adding one element at a time to the empty set.
+
+By our assumption $0\le n-s\le|P|-s^2/2$. Let $W$ be a good set with $n-s$ elements and let $J$ be the set of all $x\ge2$ that have odd degree in $H_W$. We add
+one edge with the product $x$ for every $x\in\{1,\dots,s\}$: an edge with the ends $1,x$ and the number $1$ if $x\in J$, and a loop at $1$ with the
+number $x$ if $x\notin J$. The new products $1,\dots,s$ are not in $P$. The new graph $H$ has $n$ edges. All $x\ge2$ have even degree in $H$, so $1$ has even degree, too. Every
+component of $H_W$ with an edge that does not contain $1$ has a vertex in $J$, and in $H$ it is connected with $1$. So $H$ has an Eulerian circuit.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lower}]
+Let $k=d+1$ and $s=\tvps(G)$. The product degrees are $n$ different products of $k$ integers from $\{1,\dots,s\}$, so
+$n\le A_k(s)$. In particular $s\ge n^{1/k}$. By Theorem~\ref{thm:tables} there is a number $C$ that depends only on $k$ with
+$n\le C s^k(\ln s)^{-k\beta_d}(\ln\ln s)^{-3/2}$ for $s\ge3$. For large $n$ we have $\ln s\ge\frac1k\ln n$ and $\ln\ln s\ge\frac12\ln\ln n$, and
+solving for $s$ gives the lower bound. For the finitely many other $n$ it holds with a small constant, because $s\ge1$.
+
+For the upper bounds let $k=2$ for disjoint edges and $k=3$ for cycles, let $C\ge1$ and
+$s=\lceil C\,n^{1/k}(\ln n)^{\beta_{k-1}}(\ln\ln n)^{3/(2k)}\rceil$. If $n$ is large, then $s\le n$, and Theorem~\ref{thm:tables} gives
+$A_k(s)\ge c's^k(\ln n)^{-k\beta_{k-1}}(\ln\ln n)^{-3/2}\ge c'C^kn$ with a number $c'>0$ that does not depend on $C$ and $n$. We choose $C$ with
+$c'C^k\ge2$. For large $n$ we have $s\le n$ if $k=2$, and $\frac12s^2+s\le n$ if $k=3$. So Lemma~\ref{lem:matching} or Lemma~\ref{lem:cycle}
+gives a labeling with labels at most $s$. For the finitely many other $n$ we use $\tvps(G)\le n$ and enlarge $C$.
+\end{proof}
+
+\section{Programs}\label{sec:programs}
+
+Two Python programs without shared code, \file{verify.py} and \file{second\_check.py}, accompany this paper as ancillary files. They test the constants, the
+constructions of Lemmas \ref{lem:matching} and \ref{lem:cycle} and the counting arguments on examples, and compute $\tvps$ of small graphs. For the cycles up to
+$C_{10}$ they find the values of \cite[Fact 3.1]{AEM}. No proof depends on them.
+
+\section{Open questions}\label{sec:open}
+
+For $d\ge2$ and arbitrary $d$-regular graphs the right power of $\ln n$ is not known. It lies between $\beta_d$ and $d/(d+1)$. For disjoint edges and for
+cycles the lower bound of Theorem~\ref{thm:lower} is the truth. Is this so for all $d$-regular graphs if $d$ is fixed? Do all $d$-regular graphs of order $n$ at least have the
+same $\tvps$ up to a factor that depends only on $d$?
+
+\subsection*{Acknowledgments}
+The proofs, the programs and the text were made with generative AI tools under the author's direction. The author takes
+full responsibility for the contents.
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{AS}
+N. Alon and J. H. Spencer, \emph{The Probabilistic Method}, 4th edition, Wiley, Hoboken, 2016.
+
+\bibitem{Anholcer}
+M. Anholcer, Product irregularity strength of graphs, \emph{Discrete Math.} \textbf{309} (2009), 6434-6439.
+\href{https://doi.org/10.1016/j.disc.2008.10.014}{doi:10.1016/j.disc.2008.10.014}.
+
+\bibitem{AEM}
+M. Anholcer, A. S. Emadi, and D. A. Mojdeh, Total vertex product irregularity strength of graphs, \emph{Discuss. Math. Graph Theory}
+\textbf{44} (2024), 1261-1276. \href{https://doi.org/10.7151/dmgt.2495}{doi:10.7151/dmgt.2495},
+\href{https://arxiv.org/abs/1912.12136}{arXiv:1912.12136}.
+
+\bibitem{DH}
+R. Darda and A. Hujdurovi\'c, On bounds for the product irregularity strength of graphs, \emph{Graphs Combin.} \textbf{31} (2015),
+1347-1357. \href{https://doi.org/10.1007/s00373-014-1458-5}{doi:10.1007/s00373-014-1458-5}.
+
+\bibitem{EL}
+P. Erd\H{o}s and L. Lov\'asz, Problems and results on 3-chromatic hypergraphs and some related questions, in: \emph{Infinite and Finite Sets},
+Colloq. Math. Soc. J\'anos Bolyai 10, North-Holland, Amsterdam, 1975, 609-627.
+
+\bibitem{Ford}
+K. Ford, The distribution of integers with a divisor in a given interval, \emph{Ann. of Math. (2)} \textbf{168} (2008), 367-433.
+\href{https://doi.org/10.4007/annals.2008.168.367}{doi:10.4007/annals.2008.168.367},
+\href{https://arxiv.org/abs/math/0401223}{arXiv:math/0401223}.
+
+\bibitem{Kouk}
+D. Koukoulopoulos, Localized factorizations of integers, \emph{Proc. Lond. Math. Soc. (3)} \textbf{101} (2010), 392-426.
+\href{https://doi.org/10.1112/plms/pdp056}{doi:10.1112/plms/pdp056}, \href{https://arxiv.org/abs/0809.1072}{arXiv:0809.1072}.
+
+\bibitem{RS}
+J. B. Rosser and L. Schoenfeld, Approximate formulas for some functions of prime numbers, \emph{Illinois J. Math.} \textbf{6} (1962), 64-94.
+\href{https://doi.org/10.1215/ijm/1255631807}{doi:10.1215/ijm/1255631807}.
+
+\bibitem{Selberg}
+A. Selberg, Note on a paper by L. G. Sathe, \emph{J. Indian Math. Soc. (N.S.)} \textbf{18} (1954), 83-87.
+
+\bibitem{Tenenbaum}
+G. Tenenbaum, \emph{Introduction to Analytic and Probabilistic Number Theory}, 3rd edition, Graduate Studies in Mathematics 163, American
+Mathematical Society, Providence, 2015.
+
+\end{thebibliography}
+
+\end{document}

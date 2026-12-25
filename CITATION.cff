@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Total vertex product irregularity strength of regular graphs"
+type: software
+authors:
+  - family-names: Ireland
+    given-names: Dylan
+version: 1.0.0
+date-released: 2026-12-24
+license: MIT
+abstract: >-
+  Anholcer, Emadi and Mojdeh asked how large the labels have to be if one labels the vertices and edges of a d-regular
+  graph with n vertices such that the products at all vertices are different. This repository has a paper that answers
+  their conjecture and their two open problems, for fixed d and for d that grows with n, and two programs that check
+  the constants, the constructions and small examples. Not peer reviewed. The programs and the data are under the MIT
+  License. The paper and the text are under the Creative Commons Attribution 4.0 International License (CC BY 4.0).
+keywords:
+  - product-irregular labeling
+  - irregularity strength
+  - graph labeling
+  - local lemma
+  - multiplication table problem
