@@ -69,7 +69,7 @@ small graphs with a complete search.
     python3 second_check.py
 
 This takes a few seconds, too. It shares no code with the first program, computes tvps in another way and counts products
-and probabilities by going through all cases. Both programs run on GitHub after every change. The file
+and probabilities by going through all cases. The file
 [data.json](data.json) has labelings of four graphs with the smallest possible numbers.
 
 The programs only cover examples. That the theorems hold in general rests on the proofs, which do not use them.
