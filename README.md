@@ -2,7 +2,7 @@
 
 By Dylan Ireland, December 2026. Not peer reviewed. Corrections are welcome: please open an issue.
 
-<!-- paper: add the Hexagon link here -->
+The paper is on Hexagon: [hexagon:2612.11760](https://hexagonmath.org/2612.11760).
 
 In 2024 M. Anholcer, A. S. Emadi and D. A. Mojdeh ended a paper on labelings of graphs with a conjecture and two open
 problems [1]. The paper in this repository, [paper.tex](paper.tex), answers all three.
