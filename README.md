@@ -80,6 +80,10 @@ The programs only cover examples. That the theorems hold in general rests on the
   size n^(1/3) ln n for cycles, and similar ones for grids on a torus.
 - The older version with numbers on the lines only is due to Anholcer [4]. Darda and Hujdurović [5] noticed that it is
   related to multiplication tables.
+- That the conjecture is true for fixed d (and for d up to about ln n / ln ln n) also follows in a few lines from a theorem of
+  M. Aigner, E. Triesch and Z. Tuza of 1992 [6] on labelings with different collections of labels at all points. The first
+  version of the paper did not mention this. The sharper bound for fixed d, the range of d where one constant is not enough,
+  the answers to the two problems and the size for cycles do not follow from it.
 - How many different numbers a multiplication table has is a question of Erdős. The size was found by Ford [2] for two factors and
   by Koukoulopoulos [3] for more.
 
@@ -95,6 +99,8 @@ How the work was made is stated in the Acknowledgments of the paper.
    Mathematics* 309 (2009), 6434-6439.
 5. R. Darda and A. Hujdurović, [On bounds for the product irregularity strength of
    graphs](https://doi.org/10.1007/s00373-014-1458-5), *Graphs and Combinatorics* 31 (2015), 1347-1357.
+6. M. Aigner, E. Triesch and Z. Tuza, [Irregular assignments and vertex-distinguishing edge-colorings of
+   graphs](https://doi.org/10.1016/S0167-5060(08)70896-3), *Annals of Discrete Mathematics* 52 (1992), 1-9.
 
 The paper has the full list of references.
 

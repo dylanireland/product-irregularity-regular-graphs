@@ -45,7 +45,8 @@ $(\ln n)^{d/(d+1)}(\ln\ln n)^{1/2}$ in place of $\ln n$. So the lower bound with
 every $d$. The one with $\ln\ln n$ holds for every fixed $d$, by theorems of Ford and Koukoulopoulos on multiplication
 tables, and for cycles these theorems give the order of magnitude. If $c$ must not depend on $d$, the conjecture is false: a
 constant exists for $d$ up to the order of $\ln n/\ln\ln n$ and for $d\ge(\ln n)^{1+\varepsilon}$, but not in between. The
-upper bounds come from random labels, the local lemma and Eulerian circuits.
+conjecture itself for fixed $d$, and for $d$ up to the order of $\ln n/\ln\ln n$, also follows in a few lines from a theorem of Aigner, Triesch and Tuza (1992)
+on multisets of labels. The upper bounds come from random labels, the local lemma and Eulerian circuits.
 \end{abstract}
 
 \maketitle
@@ -132,7 +133,20 @@ Let $d\ge1$ and let $G$ be a $d$-regular graph of order $n$. Then
 
 So Conjecture~\ref{conj} is true for every fixed $d$. If $n\ge16$ and $d+1\le A\ln n/\ln\ln n$ with $A\ge1$, then $\ln\ln n>1$ and
 $(d+1)\ln(10(d+1))\le A\,(\ln n/\ln\ln n)\,(\ln(10A)+\ln\ln n)\le A\,(1+\ln(10A))\ln n$. So for these $d$ the bound of the conjecture holds with a
-constant that depends only on $A$. For $A=1$ the constant $65$ is enough. For fixed $d$ the logarithm can be improved.
+constant that depends only on $A$. For $A=1$ the constant $65$ is enough.
+
+Theorem~\ref{thm:uniform} also follows from a theorem of 1992, which the first version of this paper did not mention. Aigner, Triesch and
+Tuza \cite{ATT} proved that the edges of every $r$-regular graph with $N$ vertices, $r\ge2$, can be labeled with at most
+$(5e(r+1)!\,N)^{1/r}$ different labels such that the multisets of the labels at the vertices are all different. (We quote this from
+Seamone and Stevens \cite[section on sequence irregularity strength]{SS} and have not seen the original.) Let $k=d+1$, take two disjoint copies of $G$, and join each vertex to
+its copy by an edge. This graph is $k$-regular with $2n$ vertices. So at most $(10e(k+1)!\,n)^{1/k}$ labels suffice for it, and this is at most
+$10kn^{1/k}$, because $k!\le k^k$ and $10e(k+1)\le10^k$ for $k\ge2$. Use the first primes as labels. In one of the two copies give each
+vertex the label of the edge to its copy. Since different multisets of primes have different products, this is a product-irregular
+labeling of $G$. Its labels are at most $p_m$ with $m=\lfloor10kn^{1/k}\rfloor$, and by \eqref{eq:prime} below this gives the bound of
+Theorem~\ref{thm:uniform}. We have not found this remark in the literature, but the main step is the theorem of 1992. Our proof in
+Section~\ref{sec:random} is direct, and we need its method for the next theorem.
+
+For fixed $d$ the logarithm can be improved.
 
 \begin{theorem}\label{thm:fixed}
 For every $d\ge1$ there is a number $C_d$ such that every $d$-regular graph $G$ of order $n\ge16$ satisfies
@@ -486,6 +500,11 @@ full responsibility for the contents.
 \begin{thebibliography}{99}
 \raggedright
 
+\bibitem{ATT}
+M. Aigner, E. Triesch, and Z. Tuza, Irregular assignments and vertex-distinguishing edge-colorings of graphs, in:
+\emph{Combinatorics '90 (Gaeta, 1990)}, Ann. Discrete Math. 52, North-Holland, Amsterdam, 1992, 1-9.
+\href{https://doi.org/10.1016/S0167-5060(08)70896-3}{doi:10.1016/S0167-5060(08)70896-3}.
+
 \bibitem{AS}
 N. Alon and J. H. Spencer, \emph{The Probabilistic Method}, 4th edition, Wiley, Hoboken, 2016.
 
@@ -518,6 +537,10 @@ D. Koukoulopoulos, Localized factorizations of integers, \emph{Proc. Lond. Math.
 \bibitem{RS}
 J. B. Rosser and L. Schoenfeld, Approximate formulas for some functions of prime numbers, \emph{Illinois J. Math.} \textbf{6} (1962), 64-94.
 \href{https://doi.org/10.1215/ijm/1255631807}{doi:10.1215/ijm/1255631807}.
+
+\bibitem{SS}
+B. Seamone and B. Stevens, Sequence variations of the 1-2-3 Conjecture and irregularity strength, preprint, 2012.
+\href{https://arxiv.org/abs/1211.0463}{arXiv:1211.0463}.
 
 \bibitem{Selberg}
 A. Selberg, Note on a paper by L. G. Sathe, \emph{J. Indian Math. Soc. (N.S.)} \textbf{18} (1954), 83-87.
